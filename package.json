@@ -1,0 +1,48 @@
+{
+  "name": "jarvis-router",
+  "version": "0.1.0",
+  "description": "JARVIS orchestrator - CLI-based multi-model router (Windows)",
+  "main": "router/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node router/index.js",
+    "server:start": "node server/index.js",
+    "dashboard:install": "cd frontend && npm install",
+    "dashboard:dev": "cd frontend && npm run dev",
+    "dashboard:build": "cd frontend && npm run build",
+    "dashboard:start": "cd frontend && npm start",
+    "test:ollama": "node router/adapters/ollamaAdapter.js \"Say hello in one sentence.\"",
+    "test:claude": "node router/adapters/claudeAdapter.js \"Say hello in one sentence.\"",
+    "test:gemini": "node router/adapters/geminiAdapter.js \"Say hello in one sentence.\"",
+    "test:codex": "node router/adapters/codexAdapter.js \"Say hello in one sentence.\"",
+    "test:all": "node testAll.js",
+    "test:architect": "node agents/architect/index.js \"Design a REST API for user authentication.\"",
+    "test:engineer": "node agents/engineer/index.js \"Write a Node.js function to hash a password with bcrypt.\"",
+    "test:tester": "node agents/tester/index.js",
+    "test:reviewer": "node agents/reviewer/index.js \"Review: const q = 'SELECT * FROM users WHERE id = ' + req.params.id\"",
+    "test:devops": "node agents/devops/index.js \"Write a Dockerfile for a Node.js 20 app.\"",
+    "memory:init": "node memory/projectMemory.js init",
+    "memory:read": "node memory/projectMemory.js read",
+    "memory:index": "node memory/indexer.js",
+    "memory:search": "node memory/search.js",
+    "memory:chroma": "node memory/chroma.js",
+    "memory:embed": "node memory/embeddings.js",
+    "memory:chunk": "node memory/treeSitterChunker.js",
+    "voice:tts": "node voice/tts.js",
+    "voice:record": "node voice/recorder.js",
+    "voice:start": "node voice/pipeline.js"
+  },
+  "dependencies": {
+    "chromadb": "^3.5.0",
+    "cors": "^2.8.6",
+    "cross-spawn": "^7.0.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-javascript": "^0.25.0",
+    "tree-sitter-python": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
